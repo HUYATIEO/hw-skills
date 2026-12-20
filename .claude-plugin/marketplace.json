@@ -1,14 +1,19 @@
 {
   "name": "hw-skills",
-  "description": "Skills for IC, FPGA and AI-hardware research papers, one stage at a time, with human-in-the-loop gates.",
+  "description": "Claude skills for IC, FPGA and AI-hardware work: a research plugin for papers (with human-in-the-loop gates) and a development plugin for RTL diagrams and explainer slides.",
   "owner": {
     "name": "Huynh Quang Huy (HUY ATIEO)"
   },
   "plugins": [
     {
-      "name": "hw-skills",
-      "source": "./plugins/hw-skills",
-      "description": "Plan, related work, architecture, results, writing and pre-submission review for IEEE hardware papers. Every stage ends at a checklist only the author can sign off."
+      "name": "hw-research",
+      "source": "./research",
+      "description": "Research papers for IC/FPGA/AI hardware: venue choice, literature and SOTA comparison, writing, results with provenance, self-review and rebuttal. Every stage ends at a checklist only the author can sign."
+    },
+    {
+      "name": "hw-development",
+      "source": "./development",
+      "description": "Development aids: hierarchy-style RTL block diagrams (draw.io + PNG) and explainer slides/animations with a fixed rulebook."
     }
   ]
 }

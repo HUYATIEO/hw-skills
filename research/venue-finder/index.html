@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Find a publication venue – hw-skills</title>
+<style>
+  :root {
+    --bg: #f6f7f9; --card: #ffffff; --ink: #1d2433; --muted: #5b6475; --line: #dfe3ea;
+    --accent: #1f6feb; --accent-soft: #e8f0fe; --ok: #1a7f37; --ok-soft: #e7f5ec;
+    --warn: #9a6700; --warn-soft: #fff6dd; --t1: #6e40c9; --t2: #1f6feb; --t3: #1a7f37;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink);
+         font: 15px/1.55 -apple-system, "Segoe UI", Roboto, "Noto Sans", "Helvetica Neue", Arial, sans-serif; }
+  .wrap { max-width: 920px; margin: 0 auto; padding: 28px 20px 60px; }
+  header h1 { font-size: 24px; margin: 0 0 6px; letter-spacing: -0.01em; }
+  header p { margin: 0; color: var(--muted); }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 20px 22px; margin-top: 18px; }
+  fieldset { border: 0; padding: 0; margin: 0 0 22px; }
+  fieldset:last-of-type { margin-bottom: 8px; }
+  legend { font-weight: 600; margin-bottom: 4px; }
+  legend .n { display: inline-block; min-width: 22px; color: var(--accent); }
+  .hint { color: var(--muted); font-size: 13px; margin: 0 0 8px 22px; }
+  .opts { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 6px 14px; margin-left: 22px; }
+  .opts label { display: flex; gap: 8px; align-items: flex-start; cursor: pointer; padding: 4px 0; }
+  .opts input { margin-top: 4px; }
+  .row { display: grid; grid-template-columns: 1fr 240px; gap: 10px; margin: 0 0 8px 22px; }
+  input[type=text], select, textarea { width: 100%; font: inherit; color: inherit; padding: 8px 10px;
+         border: 1px solid var(--line); border-radius: 7px; background: #fff; }
+  textarea { min-height: 80px; resize: vertical; margin-left: 22px; width: calc(100% - 22px); }
+  input:focus, select:focus, textarea:focus { outline: 2px solid var(--accent-soft); border-color: var(--accent); }
+  .actions { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-top: 8px; }
+  button { font: inherit; padding: 9px 16px; border-radius: 7px; border: 1px solid var(--line); background: #fff; cursor: pointer; }
+  button.primary { background: var(--accent); color: #fff; border-color: var(--accent); font-weight: 600; }
+  button:hover { filter: brightness(0.97); }
+  .err { color: #b42318; font-size: 14px; }
+  .note { font-size: 13px; color: var(--muted); }
+  #results { display: none; }
+  .res-head { display: flex; justify-content: space-between; gap: 12px; align-items: baseline; flex-wrap: wrap; }
+  .res-head h2 { font-size: 20px; margin: 0; }
+  .detected { margin: 8px 0 0; color: var(--muted); font-size: 14px; }
+  .venue { padding: 0; overflow: hidden; }
+  .v-top { display: grid; grid-template-columns: 44px 1fr 130px; gap: 14px; padding: 18px 22px; align-items: center; border-bottom: 1px solid var(--line); }
+  .rank { width: 40px; height: 40px; border-radius: 50%; background: var(--accent-soft); color: var(--accent); display: grid; place-items: center; font-weight: 700; font-size: 17px; }
+  .v-name { font-size: 18px; font-weight: 650; margin: 0; }
+  .v-full { color: var(--muted); font-size: 13.5px; margin: 2px 0 6px; }
+  .chip { display: inline-block; font-size: 12px; padding: 2px 8px; border-radius: 999px; border: 1px solid var(--line); margin-right: 6px; color: var(--muted); }
+  .chip.t1 { color: var(--t1); border-color: #d8c9f5; } .chip.t2 { color: var(--t2); border-color: #c4d8fb; } .chip.t3 { color: var(--t3); border-color: #c3e6cf; }
+  .score { text-align: right; }
+  .score b { font-size: 24px; } .score span { color: var(--muted); font-size: 13px; }
+  .score .lbl-s { color: var(--muted); font-size: 12px; margin-top: -2px; }
+  .proc-h { margin: 10px 0 2px; font-size: 14px; }
+  .proc { margin: 0 0 8px; padding-left: 18px; font-size: 14px; color: var(--muted); }
+  a.chip { color: var(--accent); text-decoration: none; } a.chip:hover { border-color: var(--accent); }
+  .bar { height: 6px; background: #eef1f5; border-radius: 4px; margin-top: 6px; overflow: hidden; }
+  .bar i { display: block; height: 100%; background: var(--accent); border-radius: 4px; }
+  .v-body { padding: 16px 22px 20px; }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .box { border-radius: 8px; padding: 10px 14px; font-size: 14px; }
+  .box h4 { margin: 0 0 6px; font-size: 13px; text-transform: uppercase; letter-spacing: .04em; }
+  .box ul { margin: 0; padding-left: 18px; }
+  .box.ok { background: var(--ok-soft); } .box.ok h4 { color: var(--ok); }
+  .box.warn { background: var(--warn-soft); } .box.warn h4 { color: var(--warn); }
+  .official { margin-top: 16px; border-top: 1px dashed var(--line); padding-top: 14px; }
+  .official h3, .tips h3 { font-size: 15px; margin: 0 0 6px; }
+  .official .lbl { font-weight: 600; }
+  .official p { margin: 4px 0 8px; font-size: 14px; }
+  .crit { list-style: none; padding: 0; margin: 8px 0; }
+  .crit li { display: flex; gap: 9px; align-items: flex-start; padding: 5px 0; font-size: 14px; border-bottom: 1px solid #f0f2f5; }
+  .crit li:last-child { border-bottom: 0; }
+  .crit input { margin-top: 4px; }
+  .src { font-size: 12.5px; color: var(--muted); }
+  .src a { color: var(--accent); text-decoration: none; } .src a:hover { text-decoration: underline; }
+  .tips { margin-top: 12px; background: #f8f9fb; border: 1px solid var(--line); border-radius: 8px; padding: 10px 14px; }
+  .tips ul { margin: 0; padding-left: 18px; font-size: 14px; }
+  .tips .tag { font-weight: 400; color: var(--muted); font-size: 12.5px; }
+  .more summary { cursor: pointer; font-weight: 600; }
+  .more table { width: 100%; border-collapse: collapse; margin-top: 8px; font-size: 14px; }
+  .more td { padding: 6px 4px; border-bottom: 1px solid #f0f2f5; }
+  .more td.s { text-align: right; width: 70px; color: var(--muted); }
+  footer { margin-top: 26px; color: var(--muted); font-size: 13px; }
+  footer a { color: var(--accent); }
+  @media (max-width: 700px) {
+    .row, .two { grid-template-columns: 1fr; }
+    .v-top { grid-template-columns: 40px 1fr; } .score { grid-column: 1 / -1; text-align: left; }
+  }
+  @media print {
+    body { background: #fff; } #form, .actions, .no-print { display: none !important; }
+    .card { border: 1px solid #ccc; break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Find a venue for IC, FPGA and AI-hardware research</h1>
+    <p>Answer eight questions to see five matching journals or conferences, with criteria summarized from each venue’s source pages. Runs locally; your answers are not sent anywhere.</p>
+  </header>
+
+  <form id="form" class="card" autocomplete="off">
+    <fieldset>
+      <legend><span class="n">1.</span>What is your research area?</legend>
+      <p class="hint">Choose one to three closely matching areas.</p>
+      <div class="opts" id="q-topics"></div>
+    </fieldset>
+
+    <fieldset>
+      <legend><span class="n">2.</span>What evidence do you have or expect to have before submission?</legend>
+      <p class="hint">Select all evidence types you can document. This matters greatly for many venues.</p>
+      <div class="opts" id="q-evidence"></div>
+    </fieldset>
+
+    <fieldset>
+      <legend><span class="n">3.</span>What is the main contribution?</legend>
+      <div class="opts" id="q-contrib"></div>
+    </fieldset>
+
+    <fieldset>
+      <legend><span class="n">4.</span>What is the planned paper length?</legend>
+      <div class="opts">
+        <label><input type="radio" name="length" value="short"> Short: ≤5 pages (letter, brief, short paper)</label>
+        <label><input type="radio" name="length" value="conf"> Medium: 6–8 pages (full conference paper)</label>
+        <label><input type="radio" name="length" value="long"> Long: ≥10 pages (journal or architecture conference)</label>
+        <label><input type="radio" name="length" value="unknown" checked> Unknown</label>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend><span class="n">5.</span>What publication type do you prefer?</legend>
+      <div class="opts">
+        <label><input type="radio" name="kind" value="journal"> Journal</label>
+        <label><input type="radio" name="kind" value="conference"> Conference</label>
+        <label><input type="radio" name="kind" value="either" checked> Either</label>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend><span class="n">6.</span>What is your priority?</legend>
+      <div class="opts">
+        <label><input type="radio" name="goal" value="acceptance"> More accessible venue</label>
+        <label><input type="radio" name="goal" value="balanced" checked> Balanced</label>
+        <label><input type="radio" name="goal" value="prestige"> Highest prestige</label>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend><span class="n">7.</span>Which related papers are closest to your work (up to two)?</legend>
+      <p class="hint">Select their publication venues; titles are included in your exported results.</p>
+      <div class="row"><input type="text" id="ref1-title" placeholder="Reference paper 1 title (optional)"><select id="ref1-venue"></select></div>
+      <div class="row"><input type="text" id="ref2-title" placeholder="Reference paper 2 title (optional)"><select id="ref2-venue"></select></div>
+    </fieldset>
+
+    <fieldset>
+      <legend><span class="n">8.</span>What is your research question?</legend>
+      <p class="hint">Write in English. Keyword detection adds topics such as radar, CIM, LLM or RISC-V.</p>
+      <textarea id="question" placeholder="Example: How can an FPGA accelerator support online FMCW radar activity recognition with limited memory?"></textarea>
+    </fieldset>
+
+    <div class="actions">
+      <button type="submit" class="primary">See results</button>
+      <button type="button" id="reset">Clear answers</button>
+      <span class="err" id="err" role="alert"></span>
+    </div>
+  </form>
+
+  <section id="results" aria-live="polite">
+    <div class="card">
+      <div class="res-head">
+        <h2>Five matching venues</h2>
+        <div class="actions no-print">
+          <button type="button" id="dl">Download results (.md)</button>
+          <button type="button" id="print">Print / save PDF</button>
+          <button type="button" id="edit">Edit answers</button>
+        </div>
+      </div>
+      <p class="detected" id="detected"></p>
+      <p class="note">Scores measure <b>fit</b> under hw-skills heuristics, not acceptance probability. Venue criteria are paraphrased from linked sources; rules can change each year, so check the current CFP. <b>You</b> must check off criteria after verifying your paper; this tool does not review your manuscript.</p>
+    </div>
+    <div id="cards"></div>
+    <div class="card more no-print" id="more-wrap"></div>
+  </section>
+
+  <footer>
+    Venue dataset checked <span id="checked"></span> · Part of <a href="https://github.com/HUYATIEO/hw-skills">hw-skills</a>.
+    Tiers 1/2/3 are hw-skills groupings, not official rankings.
+  </footer>
+</div>
+
+<script src="../skills/hw-plan/references/venues-db.js"></script>
+<script src="../skills/hw-plan/scripts/venue_score.js"></script>
+<script>
+(function () {
+  var DB = window.HW_VENUE_DB, S = window.HWVenueScore;
+  var $ = function (id) { return document.getElementById(id); };
+  var lastResult = null, lastAnswers = null;
+  if (!DB || !S) {
+    document.querySelector(".wrap").insertAdjacentHTML("afterbegin",
+      '<p class="err">Could not load venue data. Open this file from the hw-skills repository with research/skills/ present.</p>');
+    return;
+  }
+  $("checked").textContent = DB.checked;
+
+  function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+  function fillOpts(el, pairs, type, name) {
+    $(el).innerHTML = pairs.map(function (p) {
+      return '<label><input type="' + type + '" name="' + name + '" value="' + p[0] + '"> ' + esc(p[1]) + '</label>';
+    }).join("");
+  }
+  fillOpts("q-topics", DB.topics, "checkbox", "topics");
+  fillOpts("q-evidence", DB.evidence, "checkbox", "evidence");
+  fillOpts("q-contrib", DB.contrib, "radio", "contrib");
+
+  var famName = { sscs: "IEEE SSCS (circuits, measured chips)", cas: "IEEE CAS", eda: "EDA", arch: "Computer architecture", fpga: "FPGA", broad: "Multidisciplinary" };
+  var venueOptions = '<option value="">— Publication venue —</option>' + Object.keys(famName).map(function (f) {
+    var vs = DB.venues.filter(function (v) { return v.family === f; });
+    return '<optgroup label="' + famName[f] + '">' + vs.map(function (v) { return '<option value="' + v.id + '">' + esc(v.short) + '</option>'; }).join("") + '</optgroup>';
+  }).join("") + '<option value="other">Other / not listed</option>';
+  $("ref1-venue").innerHTML = venueOptions; $("ref2-venue").innerHTML = venueOptions;
+
+  function checked(name) { return Array.prototype.map.call(document.querySelectorAll('input[name="' + name + '"]:checked'), function (i) { return i.value; }); }
+  function radio(name) { var r = document.querySelector('input[name="' + name + '"]:checked'); return r ? r.value : null; }
+
+  function readAnswers() {
+    var refs = [1, 2].map(function (i) {
+      var v = $("ref" + i + "-venue").value;
+      return { title: $("ref" + i + "-title").value.trim(), venue: v && v !== "other" ? v : "" , other: v === "other" };
+    }).filter(function (r) { return r.title || r.venue || r.other; });
+    return { topics: checked("topics"), evidence: checked("evidence"), contrib: radio("contrib"),
+             length: radio("length"), kind: radio("kind"), goal: radio("goal"), refs: refs, question: $("question").value.trim() };
+  }
+  function writeAnswers(a) {
+    ["topics", "evidence"].forEach(function (n) { document.querySelectorAll('input[name="' + n + '"]').forEach(function (i) { i.checked = (a[n] || []).indexOf(i.value) >= 0; }); });
+    ["contrib", "length", "kind", "goal"].forEach(function (n) { document.querySelectorAll('input[name="' + n + '"]').forEach(function (i) { i.checked = a[n] === i.value; }); });
+    (a.refs || []).forEach(function (r, k) { if (k < 2) { $("ref" + (k + 1) + "-title").value = r.title || ""; $("ref" + (k + 1) + "-venue").value = r.venue || (r.other ? "other" : ""); } });
+    $("question").value = a.question || "";
+  }
+  try { var saved = localStorage.getItem("hwVenueFinder"); if (saved) writeAnswers(JSON.parse(saved)); } catch (e) {}
+
+  var T = {}; DB.topics.forEach(function (p) { T[p[0]] = p[1]; });
+
+  function renderVenue(r, i) {
+    var v = r.venue, o = v.official;
+    var crit = o.criteria.map(function (c, j) {
+      return '<li><input type="checkbox" data-key="' + v.id + ':' + j + '" id="c-' + v.id + '-' + j + '"><label for="c-' + v.id + '-' + j + '">' + esc(c) + '</label></li>';
+    }).join("");
+    var src = o.sources.map(function (s) { return '<a href="' + esc(s.url) + '" target="_blank" rel="noopener">' + esc(s.label) + '</a>'; }).join(" · ");
+    var tips = v.tips && v.tips.length ? '<div class="tips"><h3>hw-skills suggestions <span class="tag">(heuristics, not official requirements)</span></h3><ul>' +
+      v.tips.map(function (t) { return "<li>" + esc(t) + "</li>"; }).join("") + "</ul></div>" : "";
+    return '<article class="card venue">' +
+      '<div class="v-top"><div class="rank">' + (i + 1) + '</div><div>' +
+        '<p class="v-name">' + esc(v.short) + '</p><p class="v-full">' + esc(v.name) + '</p>' +
+        '<span class="chip">' + (v.kind === "journal" ? "Journal" : "Conference") + '</span>' +
+        '<span class="chip t' + v.tier + '">' + esc(S.TIER_LABEL[v.tier]) + '</span>' +
+        '<a class="chip" href="' + esc(v.url) + '" target="_blank" rel="noopener">Official page ↗</a>' +
+      '</div><div class="score"><b>' + r.score + '</b><span>/100</span><div class="lbl-s">fit score</div><div class="bar"><i style="width:' + r.score + '%"></i></div></div></div>' +
+      '<div class="v-body"><div class="two">' +
+        '<div class="box ok"><h4>Why it fits</h4>' + (r.reasons.length ? "<ul>" + r.reasons.map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") + "</ul>" : "<p>—</p>") + '</div>' +
+        '<div class="box warn"><h4>Potential gaps</h4>' + (r.gaps.length ? "<ul>" + r.gaps.map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") + "</ul>" : "<p>No major mismatch found.</p>") + '</div>' +
+      '</div>' +
+      '<div class="official"><h3>Venue criteria for ' + esc(v.short) + '</h3>' +
+        '<p><span class="lbl">Scope:</span> ' + esc(o.scope) + '</p>' +
+        '<p><span class="lbl">Format:</span> ' + esc(o.format) + '</p>' +
+        (o.criteria.length ? '<ul class="crit">' + crit + '</ul>' : '<p class="note">The linked source does not specify an author-facing rubric; use the scope and format above.</p>') +
+        (o.process && o.process.length ? '<p class="lbl proc-h">Process and additional information</p><ul class="proc">' + o.process.map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") + '</ul>' : '') +
+        '<p class="src">Summarized from: ' + src + ' — dataset checked ' + esc(o.checked) + '</p>' +
+      '</div>' + tips + '</div></article>';
+  }
+
+  function render(res, a) {
+    $("detected").textContent = res.detected.length ? "Topics detected from research question: " + res.detected.map(function (t) { return T[t]; }).join("; ") + "." : "";
+    $("cards").innerHTML = res.top.map(renderVenue).join("");
+    var rest = res.all.slice(5, 12);
+    $("more-wrap").innerHTML = '<details class="more"><summary>Other options</summary><table>' +
+      rest.map(function (r, i) { return '<tr><td>' + (i + 6) + '. <b>' + esc(r.venue.short) + '</b> — ' + esc(r.venue.name) + '</td><td class="s">' + r.score + '</td></tr>'; }).join("") +
+      '</table></details>';
+    $("results").style.display = "block";
+    $("form").style.display = "none";
+    window.scrollTo(0, 0);
+  }
+
+  $("form").addEventListener("submit", function (e) {
+    e.preventDefault();
+    var a = readAnswers();
+    if (!a.topics.length) { $("err").textContent = "Choose at least one research area in question 1."; return; }
+    if (a.topics.length > 3) { $("err").textContent = "Choose no more than three areas for meaningful results."; return; }
+    $("err").textContent = "";
+    try { localStorage.setItem("hwVenueFinder", JSON.stringify(a)); } catch (e2) {}
+    lastAnswers = a; lastResult = S.rank(DB, a, 5);
+    render(lastResult, a);
+  });
+  $("reset").addEventListener("click", function () {
+    writeAnswers({ length: "unknown", kind: "either", goal: "balanced" });
+    try { localStorage.removeItem("hwVenueFinder"); } catch (e) {}
+  });
+  $("edit").addEventListener("click", function () { $("results").style.display = "none"; $("form").style.display = "block"; window.scrollTo(0, 0); });
+  $("print").addEventListener("click", function () { window.print(); });
+  $("dl").addEventListener("click", function () {
+    if (!lastResult) return;
+    var checks = {};
+    document.querySelectorAll(".crit input[data-key]").forEach(function (i) { checks[i.getAttribute("data-key")] = i.checked; });
+    var md = S.toMarkdown(lastResult, lastAnswers, DB, checks);
+    var blob = new Blob([md], { type: "text/markdown;charset=utf-8" });
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(blob); a.download = "venue-shortlist.md";
+    document.body.appendChild(a); a.click(); setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 500);
+  });
+})();
+</script>
+</body>
+</html>

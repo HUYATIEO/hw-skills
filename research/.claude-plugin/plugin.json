@@ -1,0 +1,13 @@
+{
+  "name": "hw-research",
+  "version": "0.3.0",
+  "description": "Research-paper workflow for IC, FPGA and AI-hardware work: venue choice (venue-finder), related work and SOTA comparison, architecture writing, results with provenance, abstract/intro/conclusion, pre-submission self-review and rebuttal. Human-in-the-loop gates G0-G6.",
+  "author": {
+    "name": "Huynh Quang Huy (HUY ATIEO)",
+    "url": "https://github.com/HUYATIEO"
+  },
+  "homepage": "https://github.com/HUYATIEO/hw-skills",
+  "repository": "https://github.com/HUYATIEO/hw-skills",
+  "license": "MIT",
+  "keywords": ["research", "paper", "venue", "sota", "peer-review", "fpga", "asic", "vlsi", "ieee", "human-in-the-loop"]
+}

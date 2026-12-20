@@ -1,0 +1,13 @@
+{
+  "name": "hw-development",
+  "version": "0.1.0",
+  "description": "Development aids for hardware engineers: hierarchy-style RTL block diagrams (draw.io + PNG) and explainer slides/animations (LibreOffice-Impress-compatible .pptx or code-driven video) built from a fixed rulebook.",
+  "author": {
+    "name": "Huynh Quang Huy (HUY ATIEO)",
+    "url": "https://github.com/HUYATIEO"
+  },
+  "homepage": "https://github.com/HUYATIEO/hw-skills",
+  "repository": "https://github.com/HUYATIEO/hw-skills",
+  "license": "MIT",
+  "keywords": ["rtl", "block-diagram", "drawio", "slides", "animation", "explainer", "fpga", "asic"]
+}
