@@ -12,6 +12,7 @@ Ký hiệu: **[H]** chỉ tác giả xác nhận · **[AI→H]** AI chuẩn bị
 - [ ] [AI→H] Có 3–4 đóng góp, mỗi đóng góp gắn với một bảng hoặc hình sẽ chứng minh nó.
 - [ ] [H] Đã chọn venue chính và venue dự phòng; loại bằng chứng venue đòi (silicon / board / sau P&R / mô phỏng) tôi có hoặc chắc chắn sẽ có.
 - [ ] [AI→H] Bảng hồ sơ venue lập từ 10–15 bài mẫu; tôi đã kiểm tra danh sách bài là có thật.
+- [ ] [AI→H] Đã chạy venue-finder (hoặc `venue_score.js`); tôi đã đọc lý do, điểm lệch và tiêu chí chính thức của 5 venue đầu.
 - [ ] [H] Đã đọc hướng dẫn tác giả **hiện hành** của venue: giới hạn trang, template, chính sách dùng AI, chính sách preprint.
 - [ ] [AI→H] Kế hoạch thí nghiệm: mỗi thí nghiệm → đóng góp → bảng/hình → công cụ/board → trạng thái.
 - [ ] [H] Thầy hướng dẫn / đồng tác giả đã đồng ý hướng đi và venue.

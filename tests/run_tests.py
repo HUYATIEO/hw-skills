@@ -88,5 +88,13 @@ expect("unsigned G1-G4 warned, G0 not", sorted(m.split()[1] for s, m in msgs if 
 expect("input{} file scanned", any("sections/results.tex" in l for _, l, _, _ in issues))
 expect("exit code 1 with errors", cp.main([os.path.join(paper, "main.tex")]) == 1)
 
+# venue scoring tests (Node.js)
+import shutil, subprocess
+if shutil.which("node"):
+    rc = subprocess.call(["node", os.path.join(ROOT, "tests", "test_venue_score.js")])
+    expect("venue scoring tests (node)", rc == 0)
+else:
+    print("SKIP  venue scoring tests: node not found")
+
 print("\n%d failure(s)" % fails)
 sys.exit(1 if fails else 0)

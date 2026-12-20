@@ -2,6 +2,7 @@
 
 Each venue has an "evidence currency": the kind of proof reviewers expect. Match the paper to it before writing.
 Page limits, templates and policies change - always read the venue's current author guidelines; do not quote limits from memory.
+The detailed, sourced data (scope, format, official criteria, links, checked date) for each venue is in `venues-db.js`; scoring is in `../scripts/venue_score.js`.
 
 | Venue | Type | Evidence currency (what reviewers expect) |
 |---|---|---|

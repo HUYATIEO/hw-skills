@@ -18,6 +18,30 @@ Bộ skill cho Claude để viết bài nghiên cứu **vi mạch, FPGA và ph�
 
 Thứ tự viết khác thứ tự đọc: **0 → 1 → 2 → 3 → 4 → 5 → 6**, nên Abstract được viết sau cùng, khi mọi con số đã chốt.
 
+## Venue-finder: chọn nơi nộp bài
+
+Trang hỏi đáp chạy offline: trả lời 8 câu hỏi để nhận 5 tạp chí hoặc hội nghị phù hợp nhất, mỗi nơi kèm:
+- lý do phù hợp và các điểm lệch, ví dụ "venue này đòi chip đo thực, bạn chưa có";
+- phạm vi, định dạng và **tiêu chí chính thức** tóm tắt từ trang của venue, có link nguồn và ngày kiểm tra;
+- checklist để **bạn tự đánh dấu**, cùng gợi ý kinh nghiệm của hw-skills (tách riêng khỏi quy định chính thức).
+
+Cơ sở dữ liệu hiện có 32 venue: ISSCC, VLSI, JSSC, SSCL, OJ-SSCS, CICC, A-SSCC, ESSERC, TCAS-I/II, TVLSI, TCASAI, JETCAS, OJCAS, TCAD, DAC, ICCAD, DATE, ASP-DAC, ISCA, MICRO, HPCA, IEEE CAL, FPGA, FCCM, FPL, FPT, TRETS, ISCAS, AICAS, IEEE Access và ICDV.
+
+**Dùng offline:** tải repo (Code → Download ZIP hoặc `git clone`), rồi mở `venue-finder/index.html` bằng trình duyệt. Không cần mạng, không gửi dữ liệu đi đâu. Kết quả tải về được dưới dạng `.md` để dán vào `plan.md`.
+
+**Dùng online:** trên GitHub vào Settings → Pages → *Deploy from a branch* → `main` / `(root)` → Save. Trang sẽ có ở `https://huyatieo.github.io/hw-skills/venue-finder/`.
+
+**Từ terminal hoặc trong skill `hw-plan`:**
+```bash
+node plugins/hw-skills/skills/hw-plan/scripts/venue_score.js answers.json --md venue-shortlist.md
+```
+
+Lưu ý:
+- Điểm là mức **phù hợp**, không phải xác suất được nhận.
+- Phân nhóm 1/2/3 là hướng dẫn của hw-skills, không phải xếp hạng chính thức.
+- Quy định của các venue đổi hằng năm: dữ liệu ghi ngày kiểm tra (`checked`), luôn đọc CFP hiện hành trước khi nộp.
+- Muốn thêm hoặc cập nhật venue: sửa `plugins/hw-skills/skills/hw-plan/references/venues-db.js`, ghi nguồn và ngày kiểm tra, rồi chạy `node tests/test_venue_score.js`.
+
 ## Human-in-the-loop
 
 Đọc [HITL.md](HITL.md). Tóm tắt:
@@ -103,10 +127,10 @@ Ví dụ câu lệnh:
 ```bash
 python3 plugins/hw-skills/skills/hw-results/scripts/extract_metrics.py results/reports/R07/*.rpt --run R07 --json results/metrics/R07.json
 python3 plugins/hw-skills/skills/hw-review/scripts/check_paper.py paper/main.tex --status STATUS.md
-python3 tests/run_tests.py     # tự kiểm tra hai script trên
+python3 tests/run_tests.py     # tự kiểm tra các script (gọi cả test venue-finder nếu có Node.js)
 ```
 
-Chỉ cần Python 3, không phụ thuộc thư viện ngoài.
+Chỉ cần Python 3 (và Node.js cho `venue_score.js`), không phụ thuộc thư viện ngoài.
 
 ## Skill tham khảo bên ngoài
 
@@ -125,12 +149,14 @@ Kết quả từ skill ngoài vẫn đi qua gate của hw-skills: bài tìm đư
 plugins/hw-skills/
   .claude-plugin/plugin.json
   skills/
-    hw-plan/           SKILL.md, checklist.md, assets/ (STATUS.md, plan.md), references/venues.md
+    hw-plan/           SKILL.md, checklist.md, assets/ (STATUS.md, plan.md),
+                       references/ (venues.md, venues-db.js), scripts/venue_score.js
     hw-litreview/      SKILL.md, checklist.md, assets/sota_table.csv, references/ (normalization, related-work)
     hw-write/          SKILL.md, checklist.md, assets/main.tex (IEEEtran), references/sections.md
     hw-results/        SKILL.md, checklist.md, assets/provenance.yaml, scripts/extract_metrics.py
     hw-review/         SKILL.md, checklist.md, references/ (ieee-policy, rebuttal), scripts/check_paper.py
     rtl-block-diagram/ SKILL.md
+venue-finder/index.html  bảng hỏi chọn nơi nộp bài (offline / GitHub Pages)
 HITL.md                quy tắc human-in-the-loop và danh sách gate
 scripts/package_skills.sh
 tests/                 run_tests.py + fixtures

@@ -27,7 +27,13 @@ Output lives in the author's paper project (see "Project layout" below).
    > "We propose **X**; by **Y**, it achieves **Z** (metric, value) - **N x** better than **[best prior work]** under **[same conditions]**."
    If no honest number can fill Z/N yet, say so: the plan becomes "get evidence first" (G0 stop condition).
 3. **Contributions list.** 3-4 bullets, each *testable* and mapped to the table/figure that will prove it.
-4. **Venue fit.** Read `references/venues.md`. Recommend one primary and one fallback venue with the reason, and state the gap between the evidence the venue expects and what the author has (e.g. JSSC/ISSCC expect measured silicon). Remind the author to read the venue's *current* author guidelines (page limit, template, AI policy, preprint policy) - you do not know them reliably.
+4. **Venue fit.** Score the venues instead of guessing:
+   - Write the interview answers to `venue-answers.json` (fields: `topics`, `evidence`, `contrib`, `length`, `kind`, `goal`, `refs`, `question`; keys are listed in `references/venues-db.js`) and run
+     `node scripts/venue_score.js venue-answers.json --md venue-shortlist.md`.
+     Without Node, read `references/venues-db.js` and apply the same rules by hand. The author can also use the offline questionnaire `venue-finder/index.html` in the hw-skills repository.
+   - Show the top 5 with reasons and gaps; recommend one primary and one fallback venue. State the gap between the evidence the venue expects and what the author has (e.g. ISSCC/ESSERC require measured silicon).
+   - Use each venue's `official.criteria` as the venue-specific checklist in `plan.md`; the author ticks them, you never do. `references/venues.md` gives the short "evidence currency" overview.
+   - The score is a fit estimate, not an acceptance probability, and the official data has a `checked` date: remind the author to read the venue's *current* CFP/author guidelines (page limit, template, AI policy, preprint policy) before deciding.
 5. **Venue profile.** Ask the author for 10-15 recent papers of the target venue (or search if tools allow, marking results UNVERIFIED). Fill the profile table in `plan.md`: contribution type, metrics reported, baselines used, mandatory figures/tables, typical length, measurement type.
 6. **Evidence plan.** List each experiment -> which contribution it supports -> which table/figure -> tool/board -> status. Flag missing evidence first.
 7. **Create the project files** (if absent) from `assets/`: `STATUS.md`, `plan.md`. Fill only what the author confirmed; leave the rest as `TODO`.

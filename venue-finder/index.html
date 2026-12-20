@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chọn nơi nộp bài – hw-skills venue-finder</title>
+<style>
+  :root {
+    --bg: #f6f7f9; --card: #ffffff; --ink: #1d2433; --muted: #5b6475; --line: #dfe3ea;
+    --accent: #1f6feb; --accent-soft: #e8f0fe; --ok: #1a7f37; --ok-soft: #e7f5ec;
+    --warn: #9a6700; --warn-soft: #fff6dd; --t1: #6e40c9; --t2: #1f6feb; --t3: #1a7f37;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink);
+         font: 15px/1.55 -apple-system, "Segoe UI", Roboto, "Noto Sans", "Helvetica Neue", Arial, sans-serif; }
+  .wrap { max-width: 920px; margin: 0 auto; padding: 28px 20px 60px; }
+  header h1 { font-size: 24px; margin: 0 0 6px; letter-spacing: -0.01em; }
+  header p { margin: 0; color: var(--muted); }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 20px 22px; margin-top: 18px; }
+  fieldset { border: 0; padding: 0; margin: 0 0 22px; }
+  fieldset:last-of-type { margin-bottom: 8px; }
+  legend { font-weight: 600; margin-bottom: 4px; }
+  legend .n { display: inline-block; min-width: 22px; color: var(--accent); }
+  .hint { color: var(--muted); font-size: 13px; margin: 0 0 8px 22px; }
+  .opts { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 6px 14px; margin-left: 22px; }
+  .opts label { display: flex; gap: 8px; align-items: flex-start; cursor: pointer; padding: 4px 0; }
+  .opts input { margin-top: 4px; }
+  .row { display: grid; grid-template-columns: 1fr 240px; gap: 10px; margin: 0 0 8px 22px; }
+  input[type=text], select, textarea { width: 100%; font: inherit; color: inherit; padding: 8px 10px;
+         border: 1px solid var(--line); border-radius: 7px; background: #fff; }
+  textarea { min-height: 80px; resize: vertical; margin-left: 22px; width: calc(100% - 22px); }
+  input:focus, select:focus, textarea:focus { outline: 2px solid var(--accent-soft); border-color: var(--accent); }
+  .actions { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-top: 8px; }
+  button { font: inherit; padding: 9px 16px; border-radius: 7px; border: 1px solid var(--line); background: #fff; cursor: pointer; }
+  button.primary { background: var(--accent); color: #fff; border-color: var(--accent); font-weight: 600; }
+  button:hover { filter: brightness(0.97); }
+  .err { color: #b42318; font-size: 14px; }
+  .note { font-size: 13px; color: var(--muted); }
+  #results { display: none; }
+  .res-head { display: flex; justify-content: space-between; gap: 12px; align-items: baseline; flex-wrap: wrap; }
+  .res-head h2 { font-size: 20px; margin: 0; }
+  .detected { margin: 8px 0 0; color: var(--muted); font-size: 14px; }
+  .venue { padding: 0; overflow: hidden; }
+  .v-top { display: grid; grid-template-columns: 44px 1fr 130px; gap: 14px; padding: 18px 22px; align-items: center; border-bottom: 1px solid var(--line); }
+  .rank { width: 40px; height: 40px; border-radius: 50%; background: var(--accent-soft); color: var(--accent); display: grid; place-items: center; font-weight: 700; font-size: 17px; }
+  .v-name { font-size: 18px; font-weight: 650; margin: 0; }
+  .v-full { color: var(--muted); font-size: 13.5px; margin: 2px 0 6px; }
+  .chip { display: inline-block; font-size: 12px; padding: 2px 8px; border-radius: 999px; border: 1px solid var(--line); margin-right: 6px; color: var(--muted); }
+  .chip.t1 { color: var(--t1); border-color: #d8c9f5; } .chip.t2 { color: var(--t2); border-color: #c4d8fb; } .chip.t3 { color: var(--t3); border-color: #c3e6cf; }
+  .score { text-align: right; }
+  .score b { font-size: 24px; } .score span { color: var(--muted); font-size: 13px; }
+  .score .lbl-s { color: var(--muted); font-size: 12px; margin-top: -2px; }
+  .proc-h { margin: 10px 0 2px; font-size: 14px; }
+  .proc { margin: 0 0 8px; padding-left: 18px; font-size: 14px; color: var(--muted); }
+  a.chip { color: var(--accent); text-decoration: none; } a.chip:hover { border-color: var(--accent); }
+  .bar { height: 6px; background: #eef1f5; border-radius: 4px; margin-top: 6px; overflow: hidden; }
+  .bar i { display: block; height: 100%; background: var(--accent); border-radius: 4px; }
+  .v-body { padding: 16px 22px 20px; }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .box { border-radius: 8px; padding: 10px 14px; font-size: 14px; }
+  .box h4 { margin: 0 0 6px; font-size: 13px; text-transform: uppercase; letter-spacing: .04em; }
+  .box ul { margin: 0; padding-left: 18px; }
+  .box.ok { background: var(--ok-soft); } .box.ok h4 { color: var(--ok); }
+  .box.warn { background: var(--warn-soft); } .box.warn h4 { color: var(--warn); }
+  .official { margin-top: 16px; border-top: 1px dashed var(--line); padding-top: 14px; }
+  .official h3, .tips h3 { font-size: 15px; margin: 0 0 6px; }
+  .official .lbl { font-weight: 600; }
+  .official p { margin: 4px 0 8px; font-size: 14px; }
+  .crit { list-style: none; padding: 0; margin: 8px 0; }
+  .crit li { display: flex; gap: 9px; align-items: flex-start; padding: 5px 0; font-size: 14px; border-bottom: 1px solid #f0f2f5; }
+  .crit li:last-child { border-bottom: 0; }
+  .crit input { margin-top: 4px; }
+  .src { font-size: 12.5px; color: var(--muted); }
+  .src a { color: var(--accent); text-decoration: none; } .src a:hover { text-decoration: underline; }
+  .tips { margin-top: 12px; background: #f8f9fb; border: 1px solid var(--line); border-radius: 8px; padding: 10px 14px; }
+  .tips ul { margin: 0; padding-left: 18px; font-size: 14px; }
+  .tips .tag { font-weight: 400; color: var(--muted); font-size: 12.5px; }
+  .more summary { cursor: pointer; font-weight: 600; }
+  .more table { width: 100%; border-collapse: collapse; margin-top: 8px; font-size: 14px; }
+  .more td { padding: 6px 4px; border-bottom: 1px solid #f0f2f5; }
+  .more td.s { text-align: right; width: 70px; color: var(--muted); }
+  footer { margin-top: 26px; color: var(--muted); font-size: 13px; }
+  footer a { color: var(--accent); }
+  @media (max-width: 700px) {
+    .row, .two { grid-template-columns: 1fr; }
+    .v-top { grid-template-columns: 40px 1fr; } .score { grid-column: 1 / -1; text-align: left; }
+  }
+  @media print {
+    body { background: #fff; } #form, .actions, .no-print { display: none !important; }
+    .card { border: 1px solid #ccc; break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Chọn nơi nộp bài cho nghiên cứu vi mạch, FPGA và phần cứng AI</h1>
+    <p>Trả lời 8 câu hỏi để nhận 5 tạp chí hoặc hội nghị phù hợp nhất, kèm bộ tiêu chí tóm tắt từ trang chính thức của từng nơi. Chạy hoàn toàn trên máy bạn, không gửi dữ liệu đi đâu.</p>
+  </header>
+
+  <form id="form" class="card" autocomplete="off">
+    <fieldset>
+      <legend><span class="n">1.</span>Lĩnh vực nghiên cứu của bạn?</legend>
+      <p class="hint">Chọn 1–3 lĩnh vực sát nhất.</p>
+      <div class="opts" id="q-topics"></div>
+    </fieldset>
+
+    <fieldset>
+      <legend><span class="n">2.</span>Phương pháp thực hiện / bằng chứng bạn có (hoặc chắc chắn có trước khi nộp)?</legend>
+      <p class="hint">Chọn tất cả loại bằng chứng có thật. Đây là yếu tố quyết định với nhiều venue.</p>
+      <div class="opts" id="q-evidence"></div>
+    </fieldset>
+
+    <fieldset>
+      <legend><span class="n">3.</span>Đóng góp chính của bài?</legend>
+      <div class="opts" id="q-contrib"></div>
+    </fieldset>
+
+    <fieldset>
+      <legend><span class="n">4.</span>Độ dài dự kiến của bài?</legend>
+      <div class="opts">
+        <label><input type="radio" name="length" value="short"> Ngắn: ≤5 trang (letter, brief, short paper)</label>
+        <label><input type="radio" name="length" value="conf"> Trung bình: 6–8 trang (bài hội nghị đầy đủ)</label>
+        <label><input type="radio" name="length" value="long"> Dài: ≥10 trang (bài tạp chí, hội nghị kiến trúc)</label>
+        <label><input type="radio" name="length" value="unknown" checked> Chưa biết</label>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend><span class="n">5.</span>Bạn muốn nộp ở đâu?</legend>
+      <div class="opts">
+        <label><input type="radio" name="kind" value="journal"> Tạp chí</label>
+        <label><input type="radio" name="kind" value="conference"> Hội nghị</label>
+        <label><input type="radio" name="kind" value="either" checked> Cả hai đều được</label>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend><span class="n">6.</span>Mục tiêu ưu tiên?</legend>
+      <div class="opts">
+        <label><input type="radio" name="goal" value="acceptance"> Khả năng được nhận cao</label>
+        <label><input type="radio" name="goal" value="balanced" checked> Cân bằng</label>
+        <label><input type="radio" name="goal" value="prestige"> Uy tín cao nhất</label>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend><span class="n">7.</span>Bài báo tham khảo gần nhất với công trình của bạn (tối đa 2)?</legend>
+      <p class="hint">Chọn nơi bài đó được đăng; tiêu đề chỉ để ghi lại trong kết quả.</p>
+      <div class="row"><input type="text" id="ref1-title" placeholder="Tiêu đề bài tham khảo 1 (tùy chọn)"><select id="ref1-venue"></select></div>
+      <div class="row"><input type="text" id="ref2-title" placeholder="Tiêu đề bài tham khảo 2 (tùy chọn)"><select id="ref2-venue"></select></div>
+    </fieldset>
+
+    <fieldset>
+      <legend><span class="n">8.</span>Câu hỏi nghiên cứu?</legend>
+      <p class="hint">Viết tiếng Việt hoặc tiếng Anh. Công cụ dò từ khóa để bổ sung chủ đề (ví dụ: radar, CIM, LLM, RISC-V).</p>
+      <textarea id="question" placeholder="Ví dụ: Làm sao để bộ tăng tốc FPGA thích nghi trực tuyến cho nhận dạng hoạt động bằng radar FMCW với bộ nhớ nhỏ?"></textarea>
+    </fieldset>
+
+    <div class="actions">
+      <button type="submit" class="primary">Xem kết quả</button>
+      <button type="button" id="reset">Xóa câu trả lời</button>
+      <span class="err" id="err" role="alert"></span>
+    </div>
+  </form>
+
+  <section id="results" aria-live="polite">
+    <div class="card">
+      <div class="res-head">
+        <h2>5 nơi nộp phù hợp nhất</h2>
+        <div class="actions no-print">
+          <button type="button" id="dl">Tải kết quả (.md)</button>
+          <button type="button" id="print">In / lưu PDF</button>
+          <button type="button" id="edit">Sửa câu trả lời</button>
+        </div>
+      </div>
+      <p class="detected" id="detected"></p>
+      <p class="note">Điểm là mức <b>phù hợp</b> theo hướng dẫn của hw-skills, không phải xác suất được nhận. Phần "Tiêu chí chính thức" tóm tắt từ trang của venue, có link và ngày kiểm tra; quy định đổi hằng năm, nên luôn đọc CFP hiện hành. Các ô checklist là để <b>bạn tự đánh dấu</b> khi bài đã đáp ứng; công cụ không tự chấm bài của bạn.</p>
+    </div>
+    <div id="cards"></div>
+    <div class="card more no-print" id="more-wrap"></div>
+  </section>
+
+  <footer>
+    Dữ liệu venue kiểm tra ngày <span id="checked"></span> · Thuộc bộ <a href="https://github.com/HUYATIEO/hw-skills">hw-skills</a>.
+    Phân nhóm 1/2/3 là hướng dẫn của hw-skills, không phải xếp hạng chính thức.
+  </footer>
+</div>
+
+<script src="../plugins/hw-skills/skills/hw-plan/references/venues-db.js"></script>
+<script src="../plugins/hw-skills/skills/hw-plan/scripts/venue_score.js"></script>
+<script>
+(function () {
+  var DB = window.HW_VENUE_DB, S = window.HWVenueScore;
+  var $ = function (id) { return document.getElementById(id); };
+  var lastResult = null, lastAnswers = null;
+  if (!DB || !S) {
+    document.querySelector(".wrap").insertAdjacentHTML("afterbegin",
+      '<p class="err">Không tải được dữ liệu. Hãy mở file này từ trong thư mục repo hw-skills (cần thư mục plugins/ đi kèm).</p>');
+    return;
+  }
+  $("checked").textContent = DB.checked;
+
+  function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+  function fillOpts(el, pairs, type, name) {
+    $(el).innerHTML = pairs.map(function (p) {
+      return '<label><input type="' + type + '" name="' + name + '" value="' + p[0] + '"> ' + esc(p[1]) + '</label>';
+    }).join("");
+  }
+  fillOpts("q-topics", DB.topics, "checkbox", "topics");
+  fillOpts("q-evidence", DB.evidence, "checkbox", "evidence");
+  fillOpts("q-contrib", DB.contrib, "radio", "contrib");
+
+  var famName = { sscs: "IEEE SSCS (mạch, chip đo)", cas: "IEEE CAS", eda: "EDA", arch: "Kiến trúc máy tính", fpga: "FPGA", broad: "Đa ngành" };
+  var venueOptions = '<option value="">— Nơi đăng —</option>' + Object.keys(famName).map(function (f) {
+    var vs = DB.venues.filter(function (v) { return v.family === f; });
+    return '<optgroup label="' + famName[f] + '">' + vs.map(function (v) { return '<option value="' + v.id + '">' + esc(v.short) + '</option>'; }).join("") + '</optgroup>';
+  }).join("") + '<option value="other">Khác / không có trong danh sách</option>';
+  $("ref1-venue").innerHTML = venueOptions; $("ref2-venue").innerHTML = venueOptions;
+
+  function checked(name) { return Array.prototype.map.call(document.querySelectorAll('input[name="' + name + '"]:checked'), function (i) { return i.value; }); }
+  function radio(name) { var r = document.querySelector('input[name="' + name + '"]:checked'); return r ? r.value : null; }
+
+  function readAnswers() {
+    var refs = [1, 2].map(function (i) {
+      var v = $("ref" + i + "-venue").value;
+      return { title: $("ref" + i + "-title").value.trim(), venue: v && v !== "other" ? v : "" , other: v === "other" };
+    }).filter(function (r) { return r.title || r.venue || r.other; });
+    return { topics: checked("topics"), evidence: checked("evidence"), contrib: radio("contrib"),
+             length: radio("length"), kind: radio("kind"), goal: radio("goal"), refs: refs, question: $("question").value.trim() };
+  }
+  function writeAnswers(a) {
+    ["topics", "evidence"].forEach(function (n) { document.querySelectorAll('input[name="' + n + '"]').forEach(function (i) { i.checked = (a[n] || []).indexOf(i.value) >= 0; }); });
+    ["contrib", "length", "kind", "goal"].forEach(function (n) { document.querySelectorAll('input[name="' + n + '"]').forEach(function (i) { i.checked = a[n] === i.value; }); });
+    (a.refs || []).forEach(function (r, k) { if (k < 2) { $("ref" + (k + 1) + "-title").value = r.title || ""; $("ref" + (k + 1) + "-venue").value = r.venue || (r.other ? "other" : ""); } });
+    $("question").value = a.question || "";
+  }
+  try { var saved = localStorage.getItem("hwVenueFinder"); if (saved) writeAnswers(JSON.parse(saved)); } catch (e) {}
+
+  var T = {}; DB.topics.forEach(function (p) { T[p[0]] = p[1]; });
+
+  function renderVenue(r, i) {
+    var v = r.venue, o = v.official;
+    var crit = o.criteria.map(function (c, j) {
+      return '<li><input type="checkbox" data-key="' + v.id + ':' + j + '" id="c-' + v.id + '-' + j + '"><label for="c-' + v.id + '-' + j + '">' + esc(c) + '</label></li>';
+    }).join("");
+    var src = o.sources.map(function (s) { return '<a href="' + esc(s.url) + '" target="_blank" rel="noopener">' + esc(s.label) + '</a>'; }).join(" · ");
+    var tips = v.tips && v.tips.length ? '<div class="tips"><h3>Gợi ý của hw-skills <span class="tag">(kinh nghiệm, không phải quy định chính thức)</span></h3><ul>' +
+      v.tips.map(function (t) { return "<li>" + esc(t) + "</li>"; }).join("") + "</ul></div>" : "";
+    return '<article class="card venue">' +
+      '<div class="v-top"><div class="rank">' + (i + 1) + '</div><div>' +
+        '<p class="v-name">' + esc(v.short) + '</p><p class="v-full">' + esc(v.name) + '</p>' +
+        '<span class="chip">' + (v.kind === "journal" ? "Tạp chí" : "Hội nghị") + '</span>' +
+        '<span class="chip t' + v.tier + '">' + esc(S.TIER_LABEL[v.tier]) + '</span>' +
+        '<a class="chip" href="' + esc(v.url) + '" target="_blank" rel="noopener">Trang chính thức ↗</a>' +
+      '</div><div class="score"><b>' + r.score + '</b><span>/100</span><div class="lbl-s">độ phù hợp</div><div class="bar"><i style="width:' + r.score + '%"></i></div></div></div>' +
+      '<div class="v-body"><div class="two">' +
+        '<div class="box ok"><h4>Vì sao phù hợp</h4>' + (r.reasons.length ? "<ul>" + r.reasons.map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") + "</ul>" : "<p>—</p>") + '</div>' +
+        '<div class="box warn"><h4>Cần lưu ý</h4>' + (r.gaps.length ? "<ul>" + r.gaps.map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") + "</ul>" : "<p>Không có điểm lệch đáng kể.</p>") + '</div>' +
+      '</div>' +
+      '<div class="official"><h3>Tiêu chí chính thức của ' + esc(v.short) + '</h3>' +
+        '<p><span class="lbl">Phạm vi:</span> ' + esc(o.scope) + '</p>' +
+        '<p><span class="lbl">Định dạng:</span> ' + esc(o.format) + '</p>' +
+        (o.criteria.length ? '<ul class="crit">' + crit + '</ul>' : '<p class="note">Trang chính thức không nêu tiêu chí riêng cho tác giả; dựa vào phạm vi và định dạng ở trên.</p>') +
+        (o.process && o.process.length ? '<p class="lbl proc-h">Quy trình và thông tin thêm</p><ul class="proc">' + o.process.map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") + '</ul>' : '') +
+        '<p class="src">Tóm tắt từ: ' + src + ' — kiểm tra ngày ' + esc(o.checked) + '</p>' +
+      '</div>' + tips + '</div></article>';
+  }
+
+  function render(res, a) {
+    $("detected").textContent = res.detected.length ? "Chủ đề nhận ra từ câu hỏi nghiên cứu: " + res.detected.map(function (t) { return T[t]; }).join("; ") + "." : "";
+    $("cards").innerHTML = res.top.map(renderVenue).join("");
+    var rest = res.all.slice(5, 12);
+    $("more-wrap").innerHTML = '<details class="more"><summary>Các lựa chọn tiếp theo</summary><table>' +
+      rest.map(function (r, i) { return '<tr><td>' + (i + 6) + '. <b>' + esc(r.venue.short) + '</b> — ' + esc(r.venue.name) + '</td><td class="s">' + r.score + '</td></tr>'; }).join("") +
+      '</table></details>';
+    $("results").style.display = "block";
+    $("form").style.display = "none";
+    window.scrollTo(0, 0);
+  }
+
+  $("form").addEventListener("submit", function (e) {
+    e.preventDefault();
+    var a = readAnswers();
+    if (!a.topics.length) { $("err").textContent = "Hãy chọn ít nhất một lĩnh vực ở câu 1."; return; }
+    if (a.topics.length > 4) { $("err").textContent = "Chọn tối đa 4 lĩnh vực để kết quả có ý nghĩa."; return; }
+    $("err").textContent = "";
+    try { localStorage.setItem("hwVenueFinder", JSON.stringify(a)); } catch (e2) {}
+    lastAnswers = a; lastResult = S.rank(DB, a, 5);
+    render(lastResult, a);
+  });
+  $("reset").addEventListener("click", function () {
+    writeAnswers({ length: "unknown", kind: "either", goal: "balanced" });
+    try { localStorage.removeItem("hwVenueFinder"); } catch (e) {}
+  });
+  $("edit").addEventListener("click", function () { $("results").style.display = "none"; $("form").style.display = "block"; window.scrollTo(0, 0); });
+  $("print").addEventListener("click", function () { window.print(); });
+  $("dl").addEventListener("click", function () {
+    if (!lastResult) return;
+    var checks = {};
+    document.querySelectorAll(".crit input[data-key]").forEach(function (i) { checks[i.getAttribute("data-key")] = i.checked; });
+    var md = S.toMarkdown(lastResult, lastAnswers, DB, checks);
+    var blob = new Blob([md], { type: "text/markdown;charset=utf-8" });
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(blob); a.download = "venue-finder-ket-qua.md";
+    document.body.appendChild(a); a.click(); setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 500);
+  });
+})();
+</script>
+</body>
+</html>
