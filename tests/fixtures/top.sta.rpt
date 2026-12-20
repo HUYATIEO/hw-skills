@@ -1,0 +1,31 @@
+Timing Analyzer report for top
+Sat Dec 20 10:05:00 2026
+Quartus Prime Version 23.1std.0 Build 991 11/28/2023 SC Lite Edition
+
++-----------------------------------------------------+
+; Slow 1100mV 85C Model Fmax Summary                  ;
++------------+-----------------+------------+------+
+; Fmax       ; Restricted Fmax ; Clock Name ; Note ;
++------------+-----------------+------------+------+
+; 152.42 MHz ; 152.42 MHz      ; clk_50     ;      ;
+; 98.31 MHz  ; 98.31 MHz       ; pll_clk    ;      ;
++------------+-----------------+------------+------+
+This panel reports FMAX for every clock in the design, regardless of the user-specified clock periods.
+
++-----------------------------------------------+
+; Slow 1100mV 85C Model Setup Summary           ;
++------------+--------+---------------+
+; Clock      ; Slack  ; End Point TNS ;
++------------+--------+---------------+
+; clk_50     ; 13.439 ; 0.000         ;
+; pll_clk    ; 0.828  ; 0.000         ;
++------------+--------+---------------+
+
++-----------------------------------------------------+
+; Slow 1100mV 0C Model Fmax Summary                   ;
++------------+-----------------+------------+------+
+; Fmax       ; Restricted Fmax ; Clock Name ; Note ;
++------------+-----------------+------------+------+
+; 160.10 MHz ; 160.10 MHz      ; clk_50     ;      ;
+; 102.50 MHz ; 102.50 MHz      ; pll_clk    ;      ;
++------------+-----------------+------------+------+

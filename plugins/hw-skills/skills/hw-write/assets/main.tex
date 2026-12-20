@@ -1,0 +1,155 @@
+% =====================================================================
+% hw-skills IEEE hardware paper skeleton (IEEEtran)
+% Journal: \documentclass[journal]{IEEEtran}
+% Conference: \documentclass[conference]{IEEEtran}
+%
+% Markers used by hw-skills (keep them, they are comments):
+%   % AI-DRAFT(<skill>)   ... % END-AI   text drafted by AI, not yet rewritten
+%   % AI-REVIEWED(<skill>) ... % END-AI  text the author has rewritten/approved
+%   % SRC:R07              number comes from results/provenance.yaml entry R07
+%   \TODO{...}             missing content; hw-review fails while any remain
+% Always use the venue's current official template if it differs.
+% Note: with an empty refs.bib, bibtex writes an empty bibliography and
+% LaTeX stops with "perhaps a missing \item" - it goes away at the first \cite.
+% =====================================================================
+\documentclass[journal]{IEEEtran}
+
+\usepackage{cite}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{algorithmic}
+\usepackage{xcolor}
+\usepackage{siunitx}
+
+\newcommand{\TODO}[1]{\textcolor{red}{[TODO: #1]}}
+
+\begin{document}
+
+\title{\TODO{Key idea + application/metric, no hype words}}
+
+\author{\TODO{Authors and affiliations}%
+\thanks{\TODO{Manuscript dates, funding}}}
+
+\maketitle
+
+% ---------------------------------------------------------------------
+% Abstract: WRITE LAST (gate G4). problem -> method -> numbers -> significance.
+% Every number on a line with % SRC:Rxx. No citations, acronyms defined.
+% ---------------------------------------------------------------------
+\begin{abstract}
+\TODO{abstract}
+\end{abstract}
+
+\begin{IEEEkeywords}
+\TODO{4--8 index terms}
+\end{IEEEkeywords}
+
+% =====================================================================
+\section{Introduction}
+% G4. Paragraphs: (1) problem + quantitative pain point
+% (2) gap in prior work, with numbers (3) key idea in 1--2 sentences
+% (4) contributions list (5) headline results (6) organization
+\TODO{problem and motivation}
+
+The main contributions of this paper are as follows.
+\begin{itemize}
+  \item \TODO{contribution 1 (testable)}
+  \item \TODO{contribution 2}
+  \item \TODO{contribution 3}
+\end{itemize}
+
+The rest of this paper is organized as follows. Section~\ref{sec:related}
+reviews related work. Section~\ref{sec:background} \TODO{...}
+
+% =====================================================================
+\section{Related Work}\label{sec:related}
+% G1 (hw-litreview). Taxonomy of 3--5 categories; compare, do not list.
+\TODO{related work}
+
+% =====================================================================
+\section{Background}\label{sec:background}
+% G2. Only what the architecture needs.
+\TODO{background}
+
+% =====================================================================
+\section{Proposed Architecture}\label{sec:arch}
+% G2. Overview figure from rtl-block-diagram (1:1 with RTL modules).
+\subsection{Overview}
+\TODO{walk the main datapath left to right; refer to Fig.~\ref{fig:arch}}
+
+\begin{figure}[!t]
+  \centering
+  % \includegraphics[width=\columnwidth]{figures/arch.pdf}
+  \fbox{\parbox{0.9\columnwidth}{\centering\TODO{architecture figure}}}
+  \caption{\TODO{Overall architecture. Names match RTL modules.}}
+  \label{fig:arch}
+\end{figure}
+
+\subsection{Design Rationale}
+% The author's real reasons: alternatives considered and the trade-off.
+\TODO{why this design}
+
+\subsection{Analysis}
+% Latency/throughput, memory, bandwidth, critical path; checkable formulas.
+\TODO{analysis}
+
+% =====================================================================
+\section{Implementation}\label{sec:impl}
+% G2. Device/node, tool + version, clocking, precision, optimizations.
+\TODO{implementation details}
+
+% =====================================================================
+\section{Experimental Results}\label{sec:results}
+% G3 (hw-results). Every number: % SRC:Rxx on the same line.
+\subsection{Experimental Setup}
+\TODO{board/node, tool versions, constraints, precision, dataset, measurement method, code link + commit}
+
+\subsection{Results}
+\TODO{resources/area, Fmax, power (measured or estimated), accuracy on hardware, throughput}
+
+\subsection{Ablation Study}
+\TODO{one technique at a time, same conditions}
+
+\subsection{Comparison with the State of the Art}
+\begin{table*}[!t]
+  \centering
+  \caption{Comparison With State-of-the-Art Designs}
+  \label{tab:sota}
+  \begin{tabular}{lcccc}
+    \toprule
+     & \TODO{[A]} & \TODO{[B]} & \TODO{[C]} & This work \\
+    \midrule
+    Platform / node        & & & & \\
+    Precision              & & & & \\
+    Frequency (MHz)        & & & & \\
+    Throughput             & & & & \\
+    Power (W)              & & & & \\
+    Energy eff.            & & & & \\
+    Accuracy (\%)          & & & & \\
+    Measurement type$^{\dagger}$ & & & & \\
+    \bottomrule
+  \end{tabular}\\[2pt]
+  \footnotesize{$^{\dagger}$Measured silicon / measured board / post-P\&R / post-synthesis / simulation.
+  \TODO{state the normalization method, or ``not normalized''}}
+\end{table*}
+
+\subsection{Discussion and Limitations}
+\TODO{why the results look this way; honest limitations}
+
+% =====================================================================
+\section{Conclusion}
+% G4. Contributions + key numbers, one limitation, future work. No new claims.
+\TODO{conclusion}
+
+% =====================================================================
+\section*{Acknowledgment}
+% Funding. AI-use disclosure for IEEE (system used, sections, level of use);
+% hw-review lists the AI-REVIEWED blocks to help draft it.
+\TODO{funding and AI-use disclosure}
+
+\bibliographystyle{IEEEtran}
+\bibliography{refs}
+
+\end{document}

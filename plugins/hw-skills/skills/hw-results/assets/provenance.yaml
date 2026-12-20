@@ -1,0 +1,17 @@
+# results/provenance.yaml - one entry per run. Every number in the paper points here via % SRC:R##.
+# Fill what you know; leave TODO rather than guessing. AI may draft entries; the author confirms them (G3).
+runs:
+  - id: R01
+    date: TODO            # YYYY-MM-DD
+    kind: TODO            # synthesis | place-route | simulation | board-measurement | silicon-measurement
+    git_commit: TODO      # RTL/software commit the run used
+    target: TODO          # e.g. xczu7ev-ffvc1156-2-e, 5CSEBA6U23I7, sky130_fd_sc_hd
+    tool: TODO            # e.g. Vivado 2024.2, Quartus Prime 23.1, LibreLane 2.x
+    constraints: TODO     # clock period/frequency, corners, voltage
+    precision: TODO       # e.g. INT8 weights / INT16 accumulators
+    command: TODO         # script or command line that produced it
+    reports:              # raw files kept in results/reports/R01/
+      - TODO
+    measurement: TODO     # how power/latency/accuracy were measured (instrument, sensor, sample size) or "tool estimate"
+    notes: ""
+    confirmed_by_author: false   # only the author sets true

@@ -1,0 +1,14 @@
+{
+  "name": "hw-skills",
+  "description": "Skills for IC, FPGA and AI-hardware research papers, one stage at a time, with human-in-the-loop gates.",
+  "owner": {
+    "name": "Huynh Quang Huy (HUY ATIEO)"
+  },
+  "plugins": [
+    {
+      "name": "hw-skills",
+      "source": "./plugins/hw-skills",
+      "description": "Plan, related work, architecture, results, writing and pre-submission review for IEEE hardware papers. Every stage ends at a checklist only the author can sign off."
+    }
+  ]
+}

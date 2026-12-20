@@ -1,0 +1,2 @@
+key,work_label,year,venue,platform,node_or_device,voltage_V,precision,dataset_or_task,accuracy_pct,freq_MHz,throughput,throughput_unit,power_W,energy_eff,energy_eff_unit,area_or_resources,measurement_type,source_loc,norm_method,norm_energy_eff,norm_area,notes
+OURS,This work,,,,,,,,,,,,,,,,,SRC:R??,,,,

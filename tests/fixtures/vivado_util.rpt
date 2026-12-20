@@ -1,0 +1,57 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2023 Advanced Micro Devices, Inc. All Rights Reserved.
+---------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2023.2 (lin64) Build 4029153 Fri Oct 13 20:13:54 MDT 2023
+| Date         : Sat Dec 20 10:00:00 2026
+| Command      : report_utilization -file top_utilization_placed.rpt -pb top_utilization_placed.pb
+| Design       : top
+| Device       : xczu7ev-ffvc1156-2-e
+| Speed File   : -2
+| Design State : Fully Placed
+---------------------------------------------------------------------------------------------------------------------------------------------
+
+Utilization Design Information
+
+Table of Contents
+-----------------
+1. CLB Logic
+2. BLOCKRAM
+3. ARITHMETIC
+
+1. CLB Logic
+------------
+
++----------------------------+-------+-------+------------+-----------+-------+
+|          Site Type         |  Used | Fixed | Prohibited | Available | Util% |
++----------------------------+-------+-------+------------+-----------+-------+
+| CLB LUTs                   | 12345 |     0 |          0 |    230400 |  5.36 |
+|   LUT as Logic             | 11000 |     0 |          0 |    230400 |  4.77 |
+|   LUT as Memory            |  1345 |     0 |          0 |    101760 |  1.32 |
+| CLB Registers              | 20000 |     0 |          0 |    460800 |  4.34 |
+|   Register as Flip Flop    | 20000 |     0 |          0 |    460800 |  4.34 |
+| CARRY8                     |   300 |     0 |          0 |     28800 |  1.04 |
++----------------------------+-------+-------+------------+-----------+-------+
+
+
+2. BLOCKRAM
+-----------
+
++-------------------+------+-------+------------+-----------+-------+
+|     Site Type     | Used | Fixed | Prohibited | Available | Util% |
++-------------------+------+-------+------------+-----------+-------+
+| Block RAM Tile    |   48 |     0 |          0 |       312 | 15.38 |
+|   RAMB36/FIFO*    |   40 |     0 |          0 |       312 | 12.82 |
+|   RAMB18          |   16 |     0 |          0 |       624 |  2.56 |
+| URAM              |    0 |     0 |          0 |        96 |  0.00 |
++-------------------+------+-------+------------+-----------+-------+
+* Note: Each Block RAM Tile only has one FIFO logic available and therefore can accommodate only one FIFO36E2 or one FIFO18E2.
+
+
+3. ARITHMETIC
+-------------
+
++----------------+------+-------+------------+-----------+-------+
+|    Site Type   | Used | Fixed | Prohibited | Available | Util% |
++----------------+------+-------+------------+-----------+-------+
+| DSPs           |  256 |     0 |          0 |      1728 | 14.81 |
+|   DSP48E2 only |  256 |       |            |           |       |
++----------------+------+-------+------------+-----------+-------+
